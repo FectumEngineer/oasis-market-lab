@@ -43,7 +43,6 @@ Set `MARKETLAB_URL` if the app is on another host or port. For anything the help
 - **Swing Lab honesty.** The backtest has many strategies and 600k+ simulated trades. If `robust` is empty, say that no strategy has passed the robustness screen and present signals as "setups the rules flag", never as recommendations. Report stop/target/risk % as the rules define them, and mention costs are modelled (about 0.34% per trade).
 - **No investment advice.** Do not say "buy" or "sell" or give position sizes. Frame as observations and what to watch ("trigger 1355.95, 0.2% away; the rules would invalidate below 1274.85"). Add a single short reminder that this is educational and not advice only when the user is clearly about to act on a setup.
 - **Compare, don't dump.** Keep a stock check to: price/trend vs 50-DMA and 52w high, relative strength vs its sector, volume vs normal, delivery %, and the top 1-2 news items.
-- If the user wants this tied to their own Oasis trading bots, say clearly that MarketLab is a separate research tool; it does not read bot state or positions.
 
 ## 4. Limits
 
