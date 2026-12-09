@@ -9,6 +9,52 @@ you look at the market and decide for yourself.
 > wrong or delayed. Backtests are not promises: past results do not predict future returns. You are responsible for
 > every trade you take.
 
+## Use it with Claude
+
+The repo ships a [Claude Code](https://claude.com/claude-code) skill, `oasis-marketlab`, that reads the running dashboard and
+answers in plain language: market brief, sector rotation, a single stock, and swing setups. It is read-only and never
+places orders.
+
+> First install and start the dashboard once (see [Quick start](#quick-start-no-coding-needed)); the skill reads it.
+
+**1. Install the skill (once)**
+```bash
+mkdir -p ~/.claude/skills
+cp -R .claude/skills/oasis-marketlab ~/.claude/skills/
+```
+Restart Claude Code so it picks the skill up. Inside this repo's folder it loads automatically, with no copy needed.
+
+**2. Make sure the dashboard is running** (`bash run.sh`). The skill starts it for you if the install is finished.
+
+**3. Ask in plain words**
+
+| You say | What you get |
+|---|---|
+| "Give me a market brief" | Indices, breadth, strongest and weakest F&O stocks, sector moves |
+| "Which sectors are leading today?" | Sector strength against Nifty, rank now versus at the open |
+| "How is the IT sector doing?" | One sector's movers, laggards and news |
+| "Check RELIANCE" | Trend against the 50-DMA and 52-week high, volume, delivery, peers, news |
+| "Any swing setups?" | Today's signals, setups that are forming, open positions |
+
+You can also type `/oasis-marketlab`.
+
+**Without Claude**, run the same digests yourself:
+```bash
+python3 .claude/skills/oasis-marketlab/scripts/mlab.py market
+python3 .claude/skills/oasis-marketlab/scripts/mlab.py sectors w1      # ranges: today, w1 (1 week), m1 (1 month), m3 (3 months)
+python3 .claude/skills/oasis-marketlab/scripts/mlab.py sector "IT"
+python3 .claude/skills/oasis-marketlab/scripts/mlab.py stock RELIANCE
+python3 .claude/skills/oasis-marketlab/scripts/mlab.py swing
+```
+If the dashboard is on another host or port, set `MARKETLAB_URL` (default `http://localhost:8810`).
+
+**Good to know**
+- Answers say "as of <time>". Free data is delayed, and some quotes are minutes old.
+- Swing signals are what the backtest rules flag, not recommendations. If the Swing Lab shows no strategy passing its
+  robustness screen, the skill says so.
+- Equities and indices only. No option chains, and it does not read your trading-bot positions.
+
+
 ![Smart Money: every F&O stock's move since the open, the strongest and weakest stocks, sectors and live tiles](docs/smart-money.jpg)
 
 <table><tr>
@@ -122,49 +168,6 @@ backtest. It takes 10-20 minutes the first time.
 
 Then open **http://localhost:8810** (it opens by itself). Keep the window running while you use it.
 Refresh the data and backtest any time with `.venv/bin/python -m lab.setup` (Windows: `.venv\Scripts\python -m lab.setup`).
-
-## Use it from Claude (skill)
-
-The repo ships a [Claude Code](https://claude.com/claude-code) skill, `oasis-marketlab`, that reads the running dashboard and
-answers in plain language: market brief, sector rotation, a single stock, and swing setups. It is read-only and never
-places orders.
-
-**1. Install the skill (once)**
-```bash
-mkdir -p ~/.claude/skills
-cp -R .claude/skills/oasis-marketlab ~/.claude/skills/
-```
-Restart Claude Code so it picks the skill up. Inside this repo's folder it loads automatically, with no copy needed.
-
-**2. Make sure the dashboard is running** (`bash run.sh`). The skill starts it for you if the install is finished.
-
-**3. Ask in plain words**
-
-| You say | What you get |
-|---|---|
-| "Give me a market brief" | Indices, breadth, strongest and weakest F&O stocks, sector moves |
-| "Which sectors are leading today?" | Sector strength against Nifty, rank now versus at the open |
-| "How is the IT sector doing?" | One sector's movers, laggards and news |
-| "Check RELIANCE" | Trend against the 50-DMA and 52-week high, volume, delivery, peers, news |
-| "Any swing setups?" | Today's signals, setups that are forming, open positions |
-
-You can also type `/oasis-marketlab`.
-
-**Without Claude**, run the same digests yourself:
-```bash
-python3 .claude/skills/oasis-marketlab/scripts/mlab.py market
-python3 .claude/skills/oasis-marketlab/scripts/mlab.py sectors w1      # ranges: today, w1 (1 week), m1 (1 month), m3 (3 months)
-python3 .claude/skills/oasis-marketlab/scripts/mlab.py sector "IT"
-python3 .claude/skills/oasis-marketlab/scripts/mlab.py stock RELIANCE
-python3 .claude/skills/oasis-marketlab/scripts/mlab.py swing
-```
-If the dashboard is on another host or port, set `MARKETLAB_URL` (default `http://localhost:8810`).
-
-**Good to know**
-- Answers say "as of <time>". Free data is delayed, and some quotes are minutes old.
-- Swing signals are what the backtest rules flag, not recommendations. If the Swing Lab shows no strategy passing its
-  robustness screen, the skill says so.
-- Equities and indices only. No option chains, and it does not read your trading-bot positions.
 
 ## Data sources
 NSE's public website (index members, quotes, company filings), Yahoo Finance (price history), Google News RSS
