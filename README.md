@@ -18,8 +18,6 @@ you look at the market and decide for yourself.
 
 ![Sector Map: which sectors are beating Nifty today](docs/sector-map.jpg)
 
-⭐ **If this helps you, please star the repo.** It helps other traders find it.
-
 ## Quick start (no coding needed)
 
 **You do not need Claude or any AI subscription.** No paid account of any kind. This is ordinary free software that runs on your own computer.
@@ -59,9 +57,7 @@ At the very top of the dashboard you choose where prices come from: **Free data*
 
 ![The Live prices bar at the top of the dashboard: Free data or your own Angel One API](docs/live-prices-bar.jpg)
 
-[![Watch the 2-minute tutorial: free data or your own Angel One API](docs/live-prices-tutorial.jpg)](docs/live-prices-tutorial.mp4)
 
-▶ **[Watch the tutorial video (2 min)](docs/live-prices-tutorial.mp4)**
 
 | | 1. Free public data (default) | 2. Your own Angel One SmartAPI |
 |---|---|---|
@@ -108,8 +104,8 @@ You need **Python 3.10 or newer** ([python.org/downloads](https://www.python.org
 
 **Mac / Linux**
 ```bash
-git clone https://github.com/heysanjeevv/market-lab.git   # or: Code > Download ZIP
-cd market-lab
+git clone https://github.com/FectumEngineer/oasis-market-lab.git
+cd oasis-market-lab
 bash install.sh
 ```
 
