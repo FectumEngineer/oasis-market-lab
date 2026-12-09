@@ -553,7 +553,7 @@ def boot():
 
 if __name__ == "__main__":
     boot()
-    print(f"Market LAB: http://localhost:{PORT}", flush=True)
+    print(f"Oasis MarketLab: http://localhost:{PORT}", flush=True)
     class Server(ThreadingHTTPServer):
         daemon_threads = True
 

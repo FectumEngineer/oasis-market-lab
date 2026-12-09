@@ -1,4 +1,4 @@
-# Market Lab: an NSE market dashboard you run on your own computer
+# Oasis MarketLab: an NSE market dashboard you run on your own computer
 
 A free, open-source dashboard for the Indian stock market. It runs on **your** computer, fetches **public**
 data, and does every calculation locally. Nobody sends you tips:
@@ -81,7 +81,7 @@ that can slow down. The app only reads market data; it never places orders.
 1. Log in at [smartapi.angelone.in](https://smartapi.angelone.in/) with your Angel One client code (sign up there once if asked).
 2. Open **My Apps** → **Create an App** → choose **Market Feeds API**, any name, redirect URL `https://127.0.0.1`, save. Copy the **API key**.
 3. Open [smartapi.angelone.in/enable-totp](https://smartapi.angelone.in/enable-totp), enter your client ID, PIN and the OTP, and copy the **text key shown under the QR code** (your TOTP secret).
-4. In Market Lab, click **Your own Angel One API** at the top, paste the API key, client code, MPIN and TOTP secret, and click **Test & save**.
+4. In Oasis MarketLab, click **Your own Angel One API** at the top, paste the API key, client code, MPIN and TOTP secret, and click **Test & save**.
 
 **Your keys are safe:** they are checked with a real Angel One login before anything is saved, and then stored only
 on your computer in `data/settings.json`. They are sent to one place, Angel One's own login server; the page never
