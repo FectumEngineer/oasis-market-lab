@@ -52,7 +52,7 @@ If the dashboard is on another host or port, set `MARKETLAB_URL` (default `http:
 - Answers say "as of <time>". Free data is delayed, and some quotes are minutes old.
 - Swing signals are what the backtest rules flag, not recommendations. If the Swing Lab shows no strategy passing its
   robustness screen, the skill says so.
-- Equities and indices only. No option chains, and it does not read your trading-bot positions.
+- Equities and indices only. No option chains.
 
 
 ![Smart Money: every F&O stock's move since the open, the strongest and weakest stocks, sectors and live tiles](docs/smart-money.jpg)
