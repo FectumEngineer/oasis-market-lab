@@ -28,7 +28,7 @@ The raw endpoints return hundreds of KB. Always use the helper; it prints a comp
 | Question | Command |
 |---|---|
 | Market brief, breadth, strongest/weakest | `mlab.py market` |
-| Sector rotation | `mlab.py sectors [today\|1week\|1month\|3month]` |
+| Sector rotation | `mlab.py sectors [today\|w1\|m1\|m3]` (w1 = 1 week, m1 = 1 month, m3 = 3 months) |
 | One sector | `mlab.py sector "IT" [range]` |
 | One stock | `mlab.py stock RELIANCE` |
 | Swing signals / radar | `mlab.py swing` |

@@ -153,7 +153,7 @@ You can also type `/oasis-marketlab`.
 **Without Claude**, run the same digests yourself:
 ```bash
 python3 .claude/skills/oasis-marketlab/scripts/mlab.py market
-python3 .claude/skills/oasis-marketlab/scripts/mlab.py sectors 1week
+python3 .claude/skills/oasis-marketlab/scripts/mlab.py sectors w1      # ranges: today, w1 (1 week), m1 (1 month), m3 (3 months)
 python3 .claude/skills/oasis-marketlab/scripts/mlab.py sector "IT"
 python3 .claude/skills/oasis-marketlab/scripts/mlab.py stock RELIANCE
 python3 .claude/skills/oasis-marketlab/scripts/mlab.py swing

@@ -3,7 +3,7 @@
 
     python3 -I mlab.py status
     python3 -I mlab.py market                 # indices, breadth, top/bottom stocks, sector moves
-    python3 -I mlab.py sectors [today|1week|1month|3month]
+    python3 -I mlab.py sectors [today|w1|m1|m3]   # w1=1 week, m1=1 month, m3=3 months
     python3 -I mlab.py sector "IT" [range]
     python3 -I mlab.py stock RELIANCE
     python3 -I mlab.py swing                  # backtest health + live signals / forming setups
@@ -14,6 +14,7 @@ import sys
 import urllib.parse
 import urllib.request
 
+RANGES = ("today", "w1", "m1", "m3")
 BASE = os.environ.get("MARKETLAB_URL", "http://localhost:8810").rstrip("/")
 
 
@@ -24,6 +25,11 @@ def get(path, **q):
             return json.load(r)
     except Exception as e:
         sys.exit(f"Oasis MarketLab not reachable at {BASE} ({str(e)[:80]}). Start it with ./run.sh in the repo.")
+
+
+def check_range(rng):
+    if rng not in RANGES:
+        sys.exit(f"range must be one of {RANGES} (w1=1 week, m1=1 month, m3=3 months), got {rng!r}")
 
 
 def f(x, nd=2, sign=True):
@@ -57,6 +63,7 @@ def market():
 
 
 def sectors(rng="today"):
+    check_range(rng)
     d = get("/api/horizon", range=rng)
     n = d.get("nifty") or {}
     print(f"Range {d.get('range')} | NIFTY {n}")
@@ -69,6 +76,7 @@ def sectors(rng="today"):
 
 
 def sector(name, rng="today"):
+    check_range(rng)
     d = get("/api/sector", name=name, range=rng)
     print(f"{d.get('name')} ({d.get('group')}) rank {d.get('rank')} (open {d.get('rank_open')}), {d.get('n')} stocks, middle stock {f(d.get('middle'))}%")
     for key in ("movers", "laggards"):
